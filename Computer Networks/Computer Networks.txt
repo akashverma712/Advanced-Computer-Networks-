@@ -1,0 +1,904 @@
+Computer Networks: 
+
+Computer Networking is the process of connecting two or more computing devices so that they can communicate and share resources with each other.
+
+There are basically 5 components of a computer Network: 
+
+
+1. Sender
+2. Receiver
+3. Transmission Medium 
+
+E.g. Ethernet cable, Optical Fibre, Wi-Fi
+
+4. Network Devices: To establish and manage communication 
+5. Protocols: Rules for communication
+                                     
+Types of Networks: 
+
+1. PAN
+2. LAN
+3. MAN
+4. WAN
+
+
+Topology: Way in which the devices are connected with each other. 
+
+
+Star Topology: All computers are connected to one central network. 
+Bus Topology: They are all connected via a single cable.           
+Ring Topology: Connected with its neighbouring devices.
+Mesh Topology: Each device is connected with multiple devices. 
+
+In a full mesh topology each device is connected with all other devices.
+
+Max number of connections = n(n-1)/2. 
+
+Hybrid Topology: Combination of two or more topology. 
+
+
+Network Devices: 
+
+1. Hub: A central device, if data is brought to one computer or the hub it transmits it to all the computers connected to the hub. 
+
+2. Switch: The problem with hub is that it sends data to all the computers connected via the server but it can be a case that only a specific computer needs that data and at that point and for that a switch is needed. 
+
+3. Router: Router is a networking device that connects two or more different networks and forward data packets between them using IP addresses like in a hub it works on the same network but now we are connecting two different networks. 
+
+4. Modem: Now as we know that computer understand the language of 0s and 1s but the telephone lines, coaxial wires and other devices may not transfer data in 0s and 1s, so what happens is that a modem does the process of modulation that is of converting the 0s and 1s into something which can be transferred via those devices and then it further converts those signals into 0s and 1s using Demodulation so that it can be used again. 
+
+5. Repeater: If there is a long ethernet wire transferring the internet signal between two point so as the length increases the network speed decreases so we place a repeater that re-amplifies the speed of the network and if we are using wireless repeater then it might not increase speed but increases but increases the length of the network. 
+
+6. Bridge: Now if we say that there are two different department in an office each with 10  computers and they want to communicate with each other in that case they can communicate with each other with traffic managing. 
+
+7. Gateway: If two different devices are running on two different protocols then in that case we shall be using Gateway to communicate with them.
+
+
+
+Client Server and Peer to Peer Architecture we already know about. 
+
+
+Bandwidth: As already discussed the maximum amount of data that a network connection can theoretically transmit per unit of time. 
+
+Throughput: Actual amount of data that is being transferred at that time.
+
+Latency: Total time which data takes to travel from source to destination across a network. 
+
+Jitter: Variation in packet arrival time, like when we are having a conversation with someone in that case all packets should arrive at the same time but it is not the case. 
+
+
+Unicast: It is a one-to-one communication method in which data is sent from one sender to one specific receiver.
+
+Real-life examples:
+- Sending a WhatsApp message to one person.
+- Opening a website.
+- Downloading a file from a server.
+
+
+Broadcast: It is a one-to-all communication method in which data is sent from one sender to all devices withing a particular broadcast domain. 
+
+Imagine that in a lab there are 30 computers and a computer broadcasts a message then all the devices which are present in that LAN can receive that message. 
+
+Multicast: It is also a one to many communication, in which a message is sent to a group of selected receivers. 
+
+
+
+
+Transmission Modes: Defines the direction in which data flows between two communicating devices. 
+
+
+
+
+1. Simplex Mode: it is a communication mode in which data flows in only one direction. The receiver cannot send data back to the sender through the communication channel. 
+
+E.g. : 
+
+A transmitting tower sends signals to Television but the television does not sends the signal back
+
+2. Half Duplex Mode: It is a two way communication but only one person can talk at a time. 
+
+E.g. : 
+
+In this we can say that when we have a communication with someone on the phone only one person talks at a moment not both of them at the same time. It is just an example in actual life telephone communications are full duplex. 
+
+3. Full Duplex Mode: Data can flow in both directions simultaneously. 
+
+
+E.g. : 
+
+Telephone communication 
+
+
+Switching: It is the process of forwarding data from a source to a destination through intermediate network devices. 
+
+In simple language the path and forwarding mechanism use in data transfer. 
+
+It is of two types: 
+
+
+1. Circuit Switching: 
+
+In this before data is transferred a proper connection is established between the sender and the receiver. 
+
+
+Imagine we are having a conversation with our friend: 
+
+Step-by-step:
+1. Connection Establishment: Tum friend ka number dial karte ho.
+2. Dedicated Path: Telephone exchanges tum dono ke beech ek communication path establish karte hain.
+3. Data Transfer: Ab tum dono baat kar sakte ho.
+4. Connection Termination: Call end karte hi dedicated path release ho jaata hai.
+
+
+Packet Switching: 
+
+It is a communication technique in which data is divided into smaller units called packets, which are transmitted independently through a network 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1. Physical Layer: 
+
+
+Before moving any further just revise the concept: 
+
+Clients submits something in JSON, it is converted to string then is converted to bits(0s and 1s), in physical layer it is converted to signals and then signals to bits to string to JSON again at the client side. 
+
+
+Now whenever we type anything from our end it travels all the way from application to physical layer.
+
+Now what does physical layer does: 
+
+
+1. Bit Transmission: 
+
+It transforms the data into raw bits (0s and 1s)
+PDU(Protocol Data Unit) of this layer is bits
+
+2. Transmission Media: 
+
+Decides data will travel from which medium
+
+Guided: Wired Medium(Twisted Pair Cable, Coaxial Cable)
+Unguided: Wireless Medium(Wireless Radio Waves)
+
+3. Data Rate
+
+Defines the speed at which data is being transferred. 
+
+4. Signal Encoding: 
+
+Represents the bits into signals
+
+5. Physical Topology: 
+
+How the devices are going to be connected physically. 
+
+6. Synchronization: 
+
+Co-ordinate the time between the sender and the receiver for bits transfer. 
+
+7. Transmission Mode: 
+
+The direction in which the communication will take place
+
+Simplex, Half Duplex or Full Duplex
+
+
+So, in short it creates a physical medium via which 0s and 1s can travel between two devices. 
+
+At the receiver's end it is the opposite data flows from physical to application layer. 
+
+
+Multiplexing: 
+
+It is a technique in which multiple signals or data streams are combined and transmitted over a single communication channel. 
+
+There are multiple ways of doing this: 
+
+
+1. FDM(Frequency Division Multiplexing)
+
+Multiple users are allocated different frequency bands. 
+
+2. TDM(Time Division Multiplexing)
+
+Multiple users are allocated different time slots. 
+
+3. WDM(Wavelength Division Multiplexing)
+
+Multiple Optical signals are transmitted into different wavelength onto a single optical fiber. 
+
+
+Nyquist Theorem: 
+
+
+It determines the maximum data rate of a noiseless communication channel based on its bandwidth and number of signal levels. 
+
+Rmax = 2Blog2L (Where B is bandwidth and L is the number of signal level)
+
+
+
+Shannon Capacity Theorem: 
+
+
+It determines the maximum data rate in a noisy channel based on its bandwidth and signal level. 
+
+
+C = Blog2(1+S/N)
+
+
+In a noisy channel there will always be a lesser amount of data transferred. 
+
+
+Now Signals: 
+
+
+Analog Signal: It is a continuous signal whose amplitude can vary continuously with time. 
+
+Digital Signal: It has discrete values generally 0s and 1s.
+
+When we are using a device it can be that it is flowing in analog signal but computer only understands digital signal(0s and 1s) so it needs to be converted for the computer to understand. 
+
+
+
+
+
+Data Link Layer: 
+
+The purpose of Data Link Layer is that it provides reliable data transfer between two directly connected network devices. 
+
+Like when data comes from network layer, it has the destination IP address, but it just can't just go there all on its own it obeys the principle of hop to hop communication in which it hops from one local device to another that can be anything a router or anything and to got there it needs the MAC address of that device. 
+
+Now what are the tasks which are done by Data Link Layer: 
+
+1. Framing: 
+
+Network Layer gives an IP packets, data link layer divides it into small packets and creates Frames. 
+
+
+Now in that frames it adds a header and a trailer around the packet. 
+
+In the Header we have source MAC, destination AMC and other link-related information 
+
+
+Payload: Actually Data usually an IP packet. 
+
+Trailer: Error Detection Information 
+
+Header: Source MAC, Destination MAC and other link-related information 
+
+
+Now Physical Addressing(MAC Addressing)
+
+Now it can't just go to the direct address so it goes to the MAC address (Media Access Control) of the nearest device provided by its Network Interface Card on the local network. 
+
+2. Error Detection: 
+
+It can be that while the bits are being transferred from one device to another the bits can get corrupted so it is the data link layer to detect those errors.
+
+1. Checksum: 
+
+First it divides the entire frame into fixed size blocks
+
+Let's say the frame is : 101011000110
+
+Now it divides into 3 blocks of 4-bit each. 
+
+
+Now what we will do is that we will add all the blocks individually: 
+
+
+Sum = 0111 
+
+and Checksum = 1000(1s complement that is 0 becomes 1 and vice versa)
+
+
+
+Now what happens is that the sender transmits the data along with the checksum which will be like this: 
+
+
+1010 | 1100 | 0110 | 1000
+
+
+Now on the receiver side it will first sum of all the data and now by default when the result of 1010 + 1100 + 0110 is added and then added with 1000 
+
+The outcoming result will give 1111 and if there is anything other than 1 that simply means that the data is corrupted. 
+
+Principal is used in TCP, UDP and IP. 
+
+2. Parity Check: 
+
+One of the most simplest error detection technique. 
+
+In this the sender attaches an extra bit in the original data, this is called Parity Bit. 
+
+There are two types: 
+
+Even Parity
+Odd Parity
+
+Now what happens is that if there are even number of 1s, in that case what we'll do is that: 
+
+If the data is 10100 then we will add a parity bit and it'll become 101000 and on sending it if the 0s become odd so the parity bit is 0, but it should be 1 as it is odd, that means the data is corrupted. 
+
+Similarly for Odd Parity we can do the same
+
+Important limitation:
+
+Parity check detects an odd number of bit errors, but it cannot detect an even number of bit errors.
+
+For example, if two bits change, parity may still remain valid.
+
+
+3. CRC(Cyclic Redundancy Check) 
+
+It obeys the principal of XOR division. 
+
+
+Sender has a data and a divisor (Generator Polynomial)
+
+Data => 1101
+Divisor => 1011
+
+
+
+
+
+Parity bits, Checksum and CRC in all of this only the error is detected but the problem is that the error should be solved as well, for that we use Hamming Code, it uses the concept of Parity bit. The concept is somewhat hard so just writing the concept here. 
+
+
+3. Flow Control => 
+
+Flow by which senders, sends the frames should be equal to the rate at which the frame is received by the receiver. 
+
+Now, what happens is that it can happen that the rate at which the sender is sending frames is faster at the rate by which the receiver can receive the frame. 
+
+In order to prevent this, there are generally two methods: 
+
+
+Stop and Wait Protocol: 
+
+In this for every frame which is sent by the sender an acknowledgement is sent back by the receiver. 
+
+Now once the sender gets the acknowledgement back it resends the next frame. 
+
+If acknowledgement(ACK)
+
+
+The problem being is that the system remain idle waiting for ACK.
+
+
+2. Sliding Window Protocol: 
+
+The principle of this is that we allow the sender to send multiple frames before receiving acknowledgements. 
+
+
+Working step by step
+Let's assume window size = 4.
+1. Sender sends F1, F2, F3, F4.
+2. Receiver receives the frames and sends acknowledgments.
+3. Sender receives ACKs for F1 and F2.
+4. Now the window slides forward.
+5. Sender can send F5 and F6.
+
+
+
+Sliding Window Protocols are of 2 important types: 
+
+
+Go-Back-N ARQ: 
+
+
+
+
+Now data link layer transfers the fragments using MAC address but what if there are 5 computers and all want to share data over one channel. In that case it follows some protocols. 
+
+
+ALOHA
+
+If device wants to transmits data, if there is a collision it retransmits the data. 
+
+ALOHA is of two types: 
+
+A. Pure ALOHA: 
+
+A device can transmit whenever it wants.
+If collision occurs, the sender waits for a random amount of time.
+Then it retransmits the frame.
+
+Maximum theoretical efficiency: 18.4%
+
+
+B. Slotted ALOHA: 
+
+Time is divided into equal slots.
+A device can transmit only at the beginning of a time slot.
+This reduces the possibility of collision.
+
+If A and C transmit in the same slot, collision occurs.
+
+Maximum theoretical efficiency: 36.8%
+
+
+
+2. CSMA (Carrier Sense Multiple Access)
+
+
+
+ALOHA had one major problem: devices transmitted without checking the channel.
+
+CSMA improves this.
+
+Before transmitting, a device first listens to the communication channel.
+
+Carrier Sense means checking whether the channel is busy or idle.
+Working
+1. A computer wants to send data.
+2. It checks the channel.
+3. If the channel is idle, it transmits.
+4. If the channel is busy, it waits according to the protocol.
+But there is still a problem!
+
+Imagine:
+- Computer A checks the channel → Idle.
+- Computer B checks the channel at almost the same time → Idle.
+- Both start transmitting.
+Collision occurs
+
+
+1-Persistent CSMA
+- If channel is idle → Transmit immediately.
+- If busy → Keep listening.
+- As soon as it becomes idle → Transmit immediately.
+2. Non-Persistent CSMA
+- If channel is idle → Transmit.
+- If busy → Wait for a random time.
+- Check again after waiting.
+3. p-Persistent CSMA
+
+Used in slotted channels.
+- If channel is idle → Transmit with probability p.
+- With probability (1-p), wait for the next slot.
+- Repeat the decision.
+
+
+CSMA/CD(Collision Detection)
+
+Carrier Sense Multiple Access with Collision Detection.
+
+
+Working
+Suppose Computer A and Computer B are connected to the same shared Ethernet network.
+1. Both check the channel.
+2. Both find it idle.
+3. Both start transmitting.
+4. Collision occurs.
+5. Both detect the collision.
+6. They stop transmitting and send a jam signal.
+7. They wait for a random time using Binary Exponential Backoff.
+8. They attempt retransmission.
+
+
+CSMA/CA(Collision Avoidance)
+
+Working
+1. Device checks whether the wireless channel is idle.
+2. If busy, it waits.
+3. If idle, it waits for a specified interval.
+4. It chooses a random backoff time.
+5. When the backoff counter reaches zero, it transmits.
+6. Receiver sends an ACK if the frame is received successfully.
+
+
+Ethernet: It is a widely used LAN technology, it defines how devices communicates over a wired local area network. 
+
+
+
+
+
+
+Network Layer: 
+
+Transport layer adds TCP header containing source and destination port numbers in the data which it receives via the application layer. 
+
+Now that segment of transport layer is received by network layer and to that layer it adds an IP header containing source and destination IP addresses and creates an IP packet. 
+
+Some of the tasks of Network Layer is that: 
+
+1. Logical Addressing: 
+
+It identifies the source and destination IP address. 
+
+2. Routing: 
+
+It selects an appropriate path to go from source to destination 
+
+3. Packet Forwarding: 
+
+When a router receives the packet it checks the destination IP and decides whether the packet should go to the next router or to the destination 
+
+4. Fragmentation: 
+
+Creating fragments of data. 
+
+Now IPv4: 
+
+How devices are logically addressed and how IP packets are delivered across interconnected networks. 
+
+Now it is a 32-bit logical address. 
+
+These 32 bits are divided into 4 group of 8 bit each and 8 bit can have a value from 0 to 255. 
+
+
+192      . 168      . 1        . 10
+11000000 . 10101000 . 00000001 . 00001010
+   8 bits    8 bits    8 bits     8 bits
+
+
+Like this, 
+
+So, total number of combinations will be 2^32 = 4,294,967,296
+
+Every device has a MAC address card for data link layer assigned by Network Interface Card, but for IP address it uses the DHCP (Dynamic Host Configuration Protocol) which is used to automatically assign IP addresses.  
+
+
+But even IP addresses are of two types: 
+
+
+1. Public IP address: 
+
+Assigned by your ISP, directly or through its network.
+Used for communication across the public internet.
+Globally routable.
+
+
+2. Private IP address: 
+
+Assigned within your local network, commonly by your router's DHCP server.
+Used for communication inside your local network.
+Not directly routable over the public internet.
+
+
+Also there are two methods of assigning IP addresses: 
+
+1. Dynamic IP: 
+
+IP address is automatically assigned using DHCP. 
+
+2. Static IP: 
+
+You manually configure an IP address. 
+
+One more thing is that IP address can change across networks. 
+
+Now what is IPv6,
+
+It has 128 bits spread across 8 groups of 16 bits each now we can have 
+
+2^128 pattern and it is more than we need. 
+So, problem solved. 
+
+
+
+NAT(Network Address Translation): 
+
+
+Now 3 devices having different private IP address can communicate using the same public IP address 
+
+
+Router NAT perform karta hai:
+1. Laptop internet par request bhejta hai.
+2. Router laptop ke private IP ko public-side address ke saath translate karta hai.
+3. Router connection/port mapping maintain karta hai.
+4. Response aane par correct device ko forward karta hai.
+Isse multiple devices ek public IPv4 address share kar sakte hain.
+
+
+To divide a larger network into smaller network is called subnetting. 
+IPv4 address has two logical parts: 
+
+
+1. Network ID 
+2. Host ID 
+
+
+First of all IP address has two parts one is the network portion and the other is the host portion. 
+
+IP Address  : 192.168.1.10
+
+
+Now this is the IP address and the last 8 bits represent the host ID, it is like the flat number in the building
+
+Subnet Mask : 255.255.255.0 
+
+This is the subnet mask and when represented in bit it is like this: 
+
+11111111.11111111.11111111.00000000
+
+Now when we do AND operation of subnet mask and IP address we get network ID: 
+
+IP Address:  192.168.1.10
+Subnet Mask: 255.255.255.0
+--------------------------------
+Network ID:  192.168.1.0
+
+
+and Host ID as we know the last 8 bits of IP address which is 10 here. 
+
+Gateway: 
+
+Default Gateway is the router interface through which a device sends packets destined for networks outside its local subnet.
+
+Cause without it how would it send information outside of its local subnet. 
+
+but where is the gateway in mobile hotspot
+
+
+
+
+
+ARP(Address Resolution Protocol): 
+
+
+What this protocol does is that it finds the corresponding MAC address with respect to that IP address. 
+
+As laptop knows the IP address of router, but doesn't know the MAC address of the router so for that it finds the corresopnding MAC address. 
+
+Step 1: ARP Request
+
+Laptop local network par broadcast karta hai:
+
+"192.168.1.1 kiske paas hai? Apna MAC address batao."
+
+Step 2: ARP Reply
+
+Router reply karta hai:
+
+"192.168.1.1 mera IP hai aur mera MAC address AA:BB:CC:DD:EE:FF hai."
+
+Step 3: ARP Cache
+
+Laptop is mapping ko ARP cache mein store kar leta hai.
+
+
+RARP(Reverse Address Resolution Protocol): 
+
+It does the opposite of ARP, i.e. finds the IP address corresponding to the MAC address. 
+
+ICMP(Internet Control Message Protocol)
+
+Its main purpose is network related error reporting and diagnostics. 
+
+For example: 
+
+ping google.com 
+
+It checks the roundabout time or latency of google.com sending the response to your request. 
+
+So, a lower ping is always better. 
+
+There are many more commands. 
+
+
+Routing: 
+
+Routing is the process of selecting the best available path for sending data packets from a source network to a destination network.
+
+How does a router perform routing?
+Suppose tumhare laptop se Google ko packet bhejna hai.
+
+Router ko packet milta hai.
+
+Router:
+1. Destination IP address check karta hai.
+2. Routing table mein destination network search karta hai.
+3. Matching route find karta hai.
+4. Next-hop router ya outgoing interface decide karta hai.
+5. Packet ko forward karta hai.
+Ek important concept hai Longest Prefix Match.
+
+Agar routing table mein multiple matching routes hain, toh router generally sabse specific (longest matching prefix) route choose karta hai.
+
+
+
+They are of two types: 
+
+
+1. Static Routing: 
+
+In this the network administrator manually configures the routing table. 
+
+
+2. Dynamic Routing: 
+
+In this the router automatically learns and updates the routes using the routing protocols. 
+
+Routing Algorithm: 
+
+1. Distance Vector Routing
+Distance Vector is a routing approach in which each router shares its routing information with its neighbouring routers.
+
+Important characteristics
+- Routers apne neighbours se information share karte hain.
+- Routing table exchange hoti hai.
+- Periodic updates ho sakte hain.
+- Bellman-Ford algorithm iska theoretical foundation hai.
+
+
+2. Dijkstra Algorithm: 
+
+Min Cost if finds and go there. 
+
+
+
+
+
+
+
+Transport Layer: 
+
+It helps in process to process communication between applications running on different devices. 
+
+If we have turned Chrome and YouTube both on our device then the OS should know which data should be transferred to which application. It decides that to which process should the data should go to in the same IP address. 
+
+
+
+1. Port Addressing: This is the concept used by Transport Layer via which it decides that to which application the data should go in the same IP address. 
+
+| Application/Protocol | Port |
+|--------|--------|
+| HTTP | 80 |
+| HTTPS | 443 |
+| FTP | 21 |
+| SSH | 22 |
+| DNS | 53 |
+| SMTP | 25 |
+| DHCP Server | 67 |
+| DHCP Client | 68 |
+
+2. Segmentation and Reassembly: Transport Layer divides the data into small segments which it receives from application layer into Segments(in TCP). 
+
+Because sending smaller chunks makes data transmission more manageable.
+
+
+Flow Control and Congestion Control are different!
+- Flow Control protects the receiver.
+- Congestion Control protects the network from excessive traffic.
+
+
+TCP(Transmission Control Protocol)
+
+It is a connection oriented transport protocol that provides reliable, ordered delivery of data. 
+
+
+Three-Way Handshake: 
+
+Before the communication begins, sender and receiver establish a connection. 
+
+Three steps:
+1. SYN: Client sends a connection request to the server.
+2. SYN-ACK: Server acknowledges the request and sends its own synchronization request.
+3. ACK: Client acknowledges the server.
+
+Four-Way Handshake
+TCP connection termination generally uses four steps:
+1. FIN
+2. ACK
+3. FIN
+4. ACK
+This allows both sides to independently close their sending directions.
+
+
+UDP(User Datagram Protocol)
+
+
+It is a connectionless transport protocol, it does not establish a connection before sending data. 
+
+Because in real-time applications, receiving fresh data quickly can be more important than retransmitting old missing data.
+
+For example, during a video call, receiving an old video frame late is often less useful than receiving the latest frame.
+
+Mostly in RTSP the principle and protocol of UDP is utilised. 
+
+
+
+TCP Header:
+- Source Port
+- Destination Port
+- Sequence Number
+- Acknowledgement Number
+- Header Length
+- Flags
+- Window Size
+- Checksum
+- Urgent Pointer
+UDP Header:
+- Source Port
+- Destination Port
+- Length
+- Checksum
+TCP header minimum size = 20 bytes.
+
+UDP header size = 8 bytes.
+
+
+Sequence Number: 
+
+It identifies the byte position of the first data type in a TCP segment. 
+
+If the sender sends 5 bytes: 
+
+HELLO
+
+If the initial sequence number is 1000, in that case the expected byte position is 1000 + 5 = 1005 
+
+So, that we can see that all the data is going in a sequence or not. 
+
+
+
+Acknowledgement Number: 
+
+Acknowledgement Number tells the sender the next byte that the receiver expects.
+
+It sends:
+
+ACK = 1005
+
+Meaning:
+
+"I have received bytes up to 1004. Now send me byte 1005 onwards."
+
+
+Reliable Communication: 
+
+and in order.
+
+TCP provides reliable, ordered byte-stream delivery.
+
+Its mechanisms include:
+- Sequence Numbers
+- Acknowledgements
+- Retransmission
+- Checksum
+- Flow Control
+Example: Downloading a PDF.
+
+Imagine downloading a 20 MB PDF.
+
+If even a small portion is missing, the file might become corrupted or incomplete.
+
+So reliable delivery is important.
+
+
+
+Unreliable Communication
+Unreliable communication does not guarantee delivery, ordering or retransmission.
+
+UDP is an example.
+
+Example: Live video calling.
+
+
+
+
+
+
+
+
