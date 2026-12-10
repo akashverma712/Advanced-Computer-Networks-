@@ -405,7 +405,13 @@ Sliding Window Protocols are of 2 important types:
 
 Go-Back-N ARQ: 
 
+Is protocol mein sender multiple frames send kar sakta hai, but agar beech mein koi frame lost ya damaged ho jaata hai, toh us frame ke baad ke frames bhi retransmit karne padte hain.
 
+2. Selective Repeat ARQ
+Retransmits only the lost frame
+This protocol is more efficient than Go-Back-N.
+
+Here, if a particular frame gets lost, only that specific frame is retransmitted.
 
 
 Now data link layer transfers the fragments using MAC address but what if there are 5 computers and all want to share data over one channel. In that case it follows some protocols. 
@@ -897,8 +903,564 @@ Example: Live video calling.
 
 
 
+Firewall: 
+
+A firewall is a network security system that monitors and controls incoming and outgoing network traffic based on predefined security rules. 
+
+It works for both incoming and outgoing traffic, like if in the computer lab we want that on their system person can't access the following websites then they can configure the rules. 
+
+If it receives an incoming packet from physical layer it checks the IP address rules, and then port rules and then protocol rules. If anything doesn't matches, then website is blocked and can't be accessed in that system. 
+
+Types of Firewalls: 
+
+1. Packet Filtering Firewall: 
+
+- Checks individual packets.
+- Examines source IP, destination IP, port and protocol.
+- Allows or blocks packets based on rules.
+- Usually doesn't inspect the actual application data.
 
 
+2. Stateful Inspection Firewall: 
+
+
+This firewall is smarter than basic packet filtering.
+
+It maintains a State Table, which keeps track of active network connections.
+
+Let's understand:
+1. Your laptop sends a request to Google.
+2. Firewall records the connection in its state table.
+3. Google's response comes back.
+4. Firewall checks whether the response belongs to an established connection.
+5. If it matches, the response is allowed.
+
+3. Proxy Firewall: 
+
+
+This firewall works at the Application Layer (Layer 7).
+
+It acts as an intermediary between the client and the destination server.
+
+Example:
+
+You want to visit instagram.com.
+
+Instead of directly communicating with Instagram:
+1. Your request goes to the proxy firewall.
+2. The firewall examines the application-level request.
+3. It checks its security policies.
+4. If permitted, it forwards the request to Instagram.
+
+Next Generation Firewall: 
+
+It checks everything mostly. 
+
+
+
+
+
+
+
+Encryption: 
+
+Encryption is the process of converting readable information (Plaintext) into an unreadable format (Ciphertext) using an encryption algorithm and a key.
+
+Decryption: 
+
+Decryption is the reverse process of converting ciphertext back into its original readable form (plaintext) using the appropriate decryption key.
+
+So, that a hacker can't steal your information. 
+
+Types of Encryption: 
+
+1. Symmetric Encryption: 
+
+Same secret key is used for both encryption and decryption. 
+
+Process:
+1. Akash writes HELLO RAHUL.
+2. Akash encrypts the message using key K123.
+3. The message becomes ciphertext.
+4. Rahul receives the ciphertext.
+5. Rahul decrypts it using the same key K123.
+6. Rahul gets HELLO RAHUL
+
+
+The problem is that it is efficient and fast for large amount of data but securely sharing the same secret key is difficult. 
+
+2. Asymmetric Encryption: 
+
+In this it has two keys private key and public key. 
+
+Public key can be shared with everyone but private key must remain secret with its owner. 
+
+Here's what happens:
+
+Step 1: Rahul shares his Public Key with Akash.
+
+Step 2: Akash writes a message:
+
+HELLO RAHUL
+
+Step 3: Akash encrypts this message using Rahul's Public Key.
+
+Step 4: The encrypted message travels over the Internet.
+
+Step 5: Rahul receives the ciphertext.
+
+Step 6: Rahul decrypts it using his Private Key.
+
+
+
+SSL/TLS(Secure Sockets Layer/ Transport Layer Security)
+
+SSL and TLS are cryptographic protocols that provide secure communication between two devices over a network.
+
+
+If we are sending any confidential information to the server then it should remain secure or else it can lead to problem. 
+
+TLS make sure that data is encrypted so that no unauthorize person can read it nor can it be modified. 
+
+
+TLS is nothing but the improve version of SSL. 
+
+What is the entire process: 
+
+
+1. Your browser sends a client hello message containing: 
+
+- Supported TLS versions.
+- Supported cipher suites.
+- Key exchange information.
+- Random values.
+
+Server sends back the selected TLS version and algorithm which it is using and its key exchange information and a digital certificate which is verified on the browser side. They establish shared symmetric session keys using the TLS key exchange mechanism. 
+
+And then the secure connection is established. 
+
+
+A Digital Signature is a cryptographic mechanism used to verify the authenticity and integrity of digital data and provide evidence that it was signed using the corresponding private key.
+
+Let's understand with a practical example.
+
+Suppose Akash sends an important document to Rahul.
+
+Rahul wants to verify:
+1. Did this document actually come from Akash?
+2. Has anyone modified the document?
+3. Was the document signed using Akash's private key?
+Digital signatures help answer these questions.
+
+
+
+What is a Digital Certificate?
+A Digital Certificate is an electronic document that binds an identity (such as a domain name or organization) to a public key. This binding is digitally signed by a trusted Certificate Authority (CA).
+
+
+Common Network Attacks:
+
+
+1. DoS attack: 
+
+A Denial of Service (DoS) attack is an attack in which an attacker attempts to make a network, server or service unavailable to legitimate users by overwhelming it with excessive requests or exploiting its resources.
+
+2. DDoS attack: 
+
+A Distributed Denial of Service (DDoS) attack is an attack in which multiple compromised devices simultaneously send malicious traffic towards a target server to make its services unavailable.
+
+3. Man-in-the-Middle Attack: 
+
+A Man-in-the-Middle attack occurs when an attacker secretly intercepts and potentially modifies communication between two parties who believe they are communicating directly with each other.
+
+He can use a compromise Wi-Fi Network, forge ARP message to associate their MAC addresses with another device's IP address on a local network. 
+
+4. IP Spoofing: 
+
+IP Spoofing is an attack in which an attacker modifies the source IP address in an IP packet to make it appear as if the packet originated from another device.
+
+
+Complete Journey of a Web Request: What Happens When You Type google.com?
+Imagine that your laptop is connected to a Wi-Fi network. You open Google Chrome, type google.com in the address bar, and press Enter. Within a few seconds, Google's homepage appears on your screen. This process looks simple from the user's perspective, but internally, several networking protocols, devices, and all seven layers of the OSI model work together to make it happen.
+
+Let's understand this entire journey, starting from your laptop and ending at Google's server.
+1. Connecting to Wi-Fi and Obtaining Network Configuration
+Before opening any website, your laptop must be connected to a network. When you connect your laptop to a Wi-Fi router for the first time, it establishes a wireless connection with that router.
+
+Once connected, your laptop needs some essential network information to communicate with other devices and access the internet. This information is generally provided through a protocol called DHCP (Dynamic Host Configuration Protocol).
+
+DHCP automatically assigns your laptop an IP address and provides other network configuration details.
+
+For example, your laptop might receive the following configuration:
+Parameter	Example
+IP Address	192.168.1.10
+Subnet Mask	255.255.255.0
+Default Gateway	192.168.1.1
+DNS Server	8.8.8.8
+
+Here, the IP address uniquely identifies your laptop within the local network. The subnet mask helps determine which devices belong to the same network. The default gateway is generally your Wi-Fi router, which forwards traffic towards external networks. Finally, the DNS server helps translate domain names into IP addresses.
+
+DHCP typically uses UDP ports 67 and 68 and operates at the Application Layer of the TCP/IP model.
+
+Now your laptop is connected to Wi-Fi and has everything necessary to begin communicating over the internet.
+2. Typing the URL and Understanding Its Components
+When you type google.com into Chrome, the browser first interprets what you have entered.
+
+A URL stands for Uniform Resource Locator. It specifies the location of a resource and the protocol used to access it.
+
+Consider the following example:
+
+https://www.google.com/search?q=networking
+
+A URL consists of several components:
+- Protocol: https:// specifies the communication protocol.
+- Domain Name: www.google.com identifies the website.
+- Path: /search identifies the requested resource on the server.
+- Query Parameters: ?q=networking provides additional information to the server.
+In our case, we have only entered google.com. The browser generally navigates using HTTPS, either through its HTTPS-first behavior or other browser mechanisms.
+
+At this point, the Application Layer (Layer 7) plays the primary role because the browser is an application that interprets the URL and prepares to communicate with the website.
+
+However, the computer cannot directly use a domain name like google.com as the destination address for IP routing. It needs the corresponding IP address.
+
+This brings us to DNS.
+3. DNS Resolution: Converting Domain Names into IP Addresses
+DNS stands for Domain Name System. It is responsible for translating human-readable domain names into IP addresses that computers use to communicate.
+
+For example:
+
+google.com → 142.250.x.x
+
+The actual IP address can vary depending on Google's infrastructure, geographic location, and DNS response.
+
+When you request a website, the browser first checks whether the required domain's IP address is already available in its DNS cache. If it is not available, the operating system's DNS cache may also be checked.
+
+If the address is still unavailable, the laptop sends a DNS query to its configured DNS resolver. In our example, this could be Google's public DNS server at 8.8.8.8.
+
+If the resolver already has the answer cached, it can immediately return the IP address. Otherwise, it may perform a recursive DNS lookup.
+
+The DNS resolution process involves three important types of DNS servers.
+
+First, the Root DNS Server: The resolver contacts a root server to find out where the DNS servers responsible for the .com domain are located.
+
+Second, the TLD DNS Server: TLD stands for Top-Level Domain. The .com DNS server provides information about the authoritative DNS servers responsible for google.com.
+
+Third, the Authoritative DNS Server: This server contains the actual DNS records for the domain and provides the required answer, such as an IP address through an A record or an IPv6 address through an AAAA record.
+
+The resolver then returns the answer to your laptop and may cache it for future requests.
+
+It is important to understand that your laptop generally communicates with its configured DNS resolver, not directly with every DNS server in the hierarchy.
+
+DNS traditionally uses UDP port 53, although TCP port 53 is also used in certain situations. Encrypted DNS alternatives such as DNS over HTTPS and DNS over TLS are also available.
+
+At this stage, the Application Layer handles DNS queries, the Transport Layer provides UDP or TCP communication, the Network Layer handles IP addressing, the Data Link Layer prepares frames, and the Physical Layer transmits the actual bits through the network.
+
+Now your laptop knows Google's IP address. But there is another problem: how will your laptop send the data to Google?
+4. ARP: Finding the Router's MAC Address
+Suppose your laptop has the IP address 192.168.1.10, and Google's server has an IP address such as 142.250.x.x.
+
+These addresses belong to different networks.
+
+Your laptop uses its subnet mask to determine that Google's server is not part of its local network. Therefore, it must send the packet to its default gateway, which is generally the Wi-Fi router.
+
+The router's IP address is already known:
+
+192.168.1.1
+
+However, to send a frame over the local Wi-Fi network, your laptop also needs the router's MAC address.
+
+This is where ARP (Address Resolution Protocol) comes into the picture.
+
+ARP is used to resolve an IPv4 address into its corresponding MAC address on the local network.
+
+If the router's MAC address is not already available in the ARP cache, the laptop broadcasts an ARP request:
+
+"Who has the IP address 192.168.1.1?"
+
+The router receives this broadcast and responds with its MAC address.
+
+For example:
+
+192.168.1.1 → AA:BB:CC:DD:EE:FF
+
+Now the laptop knows both the router's IP address and MAC address.
+
+This information can be stored in the ARP cache so that the laptop does not need to repeat the resolution process for every packet.
+
+You can view your system's ARP entries using:
+arp -a
+
+
+An important distinction here is that the laptop does not need Google's MAC address. It only needs the MAC address of the next device to which it must send the frame, which in this case is the router.
+
+ARP is generally associated with the Data Link Layer in traditional networking explanations, although it performs a role between the Data Link and Network layers.
+5. Establishing a TCP Connection: Three-Way Handshake
+Now your laptop knows Google's IP address and the router's MAC address. The next step is to establish a connection with the server.
+
+For traditional HTTPS communication over HTTP/1.1 or HTTP/2, TCP is generally used.
+
+TCP stands for Transmission Control Protocol. It provides reliable, ordered data delivery between two devices.
+
+HTTPS normally uses TCP port 443 when TCP is the underlying transport protocol.
+
+Before exchanging application data, TCP establishes a connection using a process called the Three-Way Handshake.
+
+It involves three steps.
+
+First: SYN (Synchronize)
+
+Your laptop sends a SYN packet to Google's server, indicating that it wants to establish a TCP connection.
+
+Second: SYN-ACK (Synchronize-Acknowledge)
+
+Google's server receives the request and responds with a SYN-ACK packet, indicating that it has received the request and is willing to establish the connection.
+
+Third: ACK (Acknowledgement)
+
+Your laptop sends an ACK packet back to the server.
+
+Now the TCP connection is established.
+
+During this process, TCP initializes sequence numbers and establishes the information necessary for reliable communication.
+
+The laptop also uses a temporary source port, for example 51524, while Google's HTTPS service listens on destination port 443.
+
+The connection can therefore be represented as:
+Parameter	Value
+Source IP	192.168.1.10
+Destination IP	142.250.x.x
+Source Port	51524
+Destination Port	443
+
+One important exception is HTTP/3. It uses QUIC over UDP rather than TCP, so the traditional TCP Three-Way Handshake does not occur in that case.
+6. TLS Handshake: Establishing Secure Communication
+Although the TCP connection has been established, the communication is not yet protected by HTTPS encryption.
+
+We do not want sensitive information to travel across the internet in plain text. Therefore, HTTPS uses TLS (Transport Layer Security) to secure communication.
+
+TLS establishes a secure communication session between the browser and the server.
+
+The process begins with the Client Hello message. Your browser sends information about supported TLS versions, cipher suites, and key-exchange parameters to the server.
+
+Google's server responds with a Server Hello, selecting the appropriate cryptographic parameters.
+
+The server also provides its digital certificate, which contains information about its identity and public key.
+
+The browser verifies the certificate by checking whether:
+- It is issued by a trusted Certificate Authority (CA).
+- It is valid for the requested domain.
+- It has not expired.
+- Its certificate chain can be trusted.
+After verification, the client and server establish shared cryptographic secrets using a key-exchange mechanism.
+
+These secrets are used to derive symmetric session keys.
+
+Why symmetric encryption?
+
+Because symmetric encryption is generally much faster than asymmetric encryption for encrypting large amounts of data.
+
+Therefore, TLS uses asymmetric cryptography and key-exchange mechanisms for authentication and establishing shared secrets, while symmetric encryption protects the actual communication data.
+
+Once the TLS handshake is completed, the browser and server can communicate securely.
+7. HTTP Request: Requesting Google's Homepage
+Now that the connection is established and secured, the browser can send the actual HTTP request.
+
+HTTP stands for Hypertext Transfer Protocol. It is an Application Layer protocol used for communication between web browsers and web servers.
+
+Since we entered google.com, the browser needs Google's homepage.
+
+It therefore prepares an HTTP GET request.
+
+A simplified representation might look like this:
+GET / HTTP/2
+Host: www.google.com
+User-Agent: Chrome
+Accept: text/html
+
+
+This request essentially tells the server:
+
+"I want the homepage of your website. Please send me the required content."
+
+The browser sends this request through the established TLS connection.
+
+Now something very important happens: Encapsulation.
+
+The data travels down through the OSI layers, and each layer performs its responsibility.
+
+At the Application Layer, the HTTP request is generated.
+
+At the Presentation Layer, data representation and encryption are conceptually associated with this layer. In our example, TLS encrypts the HTTP data.
+
+At the Session Layer, communication session management is conceptually performed.
+
+At the Transport Layer, TCP adds its header containing information such as source port, destination port, and sequence numbers. The resulting PDU is called a Segment.
+
+At the Network Layer, an IP header is added containing source and destination IP addresses. The resulting PDU is called a Packet.
+
+At the Data Link Layer, the packet is encapsulated inside a Wi-Fi frame. This frame contains MAC addressing information and error-detection information.
+
+Finally, at the Physical Layer, the frame is transmitted as bits using wireless radio signals.
+
+This complete process is called encapsulation.
+
+The sequence is:
+
+Data → Segment → Packet → Frame → Bits
+8. Wi-Fi Router: Forwarding the Packet to the Internet
+Your laptop now transmits the Wi-Fi frame using radio signals, and the router receives it.
+
+Remember that the destination MAC address in this local Wi-Fi frame is the router's MAC address, not Google's MAC address.
+
+The frame contains the IP packet whose destination is Google's IP address.
+
+When the router receives the frame, it processes the Data Link information, removes the local frame header and trailer, and examines the IP packet.
+
+It checks its routing table to determine where the packet should be forwarded.
+
+Here, another important networking concept comes into play: NAT (Network Address Translation).
+
+Your laptop has a private IP address, such as:
+
+192.168.1.10
+
+Private IP addresses are not directly routable across the public internet.
+
+Your router generally has a public IP address assigned by your ISP. It uses NAT, often specifically Port Address Translation (PAT), to translate the private source IP address and source port into its public IP address and a translated port.
+
+For example:
+
+Before NAT:
+
+192.168.1.10:51524 → 142.250.x.x:443
+
+After NAT:
+
+103.x.x.x:62001 → 142.250.x.x:443
+
+The router maintains a translation table so that when Google's response returns, it knows which internal device should receive it.
+
+After this process, the router forwards the packet towards your ISP.
+9. ISP and Internet Routing: How Data Reaches Google
+Your ISP, or Internet Service Provider, connects your home network to the larger internet.
+
+Once the packet reaches the ISP's network, it may travel through multiple routers before reaching Google's network.
+
+Each router examines the destination IP address and consults its routing table to determine the next hop.
+
+Routing is the process of selecting a path through which packets should travel to reach their destination.
+
+Different routing protocols help routers learn and maintain routing information.
+
+For example:
+- OSPF: Used for routing within an autonomous system.
+- BGP: Used to exchange routing information between different autonomous systems.
+- IS-IS: Another internal routing protocol used in large networks.
+An important point to remember is that the MAC address changes at every new Data Link hop, whereas the destination IP address generally remains the same throughout the journey.
+
+Consider:
+
+Laptop → Router A → Router B → Router C → Google Server
+
+At each hop, the router removes the incoming Data Link frame and creates a new frame for the next link.
+
+The IP packet continues towards the same destination, but the Data Link addresses are updated according to the next hop.
+
+This explains why IP addresses and MAC addresses are both necessary.
+
+IP addresses help identify the destination across networks, while MAC addresses help deliver frames across an individual local link.
+10. Google Server Receives the Request
+Finally, the packet reaches Google's network and is delivered to the appropriate server.
+
+Now the reverse process of encapsulation begins. This is called Decapsulation.
+
+At the Physical Layer, the server receives the transmitted signals and reconstructs the bits.
+
+At the Data Link Layer, it processes the incoming frame, checks it, and removes the Data Link header and trailer.
+
+At the Network Layer, it processes the IP packet and identifies the destination system.
+
+At the Transport Layer, TCP processes the incoming segments, handles sequence numbers and acknowledgements, and delivers the data to the appropriate application through the destination port.
+
+At the Session Layer, the relevant communication session is maintained.
+
+At the Presentation Layer, TLS decrypts the received application data after verifying its integrity.
+
+Finally, at the Application Layer, the HTTP request is delivered to the web server or application.
+
+Google's server now understands that the browser is requesting its homepage.
+
+It processes the request and prepares an HTTP response.
+
+For example:
+HTTP/2 200
+Content-Type: text/html
+
+
+The status code 200 indicates that the request was successfully processed.
+
+The server now sends the requested content back to your laptop.
+11. Google Sends the Response Back to Your Laptop
+The response follows the reverse communication path.
+
+Google's server prepares the HTTP response, TLS encrypts it, and TCP transports the data through segments.
+
+The Network Layer creates IP packets, while the Data Link Layer creates frames for the next network hop.
+
+These packets travel through Google's network, internet routers, your ISP, and finally your home router.
+
+Your home router receives the response and checks its NAT translation table. Using this information, it identifies that the response belongs to your laptop.
+
+It forwards the packet to your laptop over Wi-Fi.
+
+Your laptop then performs decapsulation.
+
+The Physical Layer receives the signals, the Data Link Layer processes the frames, the Network Layer processes the IP packets, and the Transport Layer handles TCP data delivery.
+
+TLS decrypts the response, and finally the browser receives the HTTP response containing the requested content.
+
+However, receiving the HTML does not mean that the entire website is already visible.
+
+The browser still needs to process and render the content.
+12. Browser Rendering: Displaying the Website
+Once the browser receives the HTML document, its rendering engine starts processing it.
+
+First, the browser parses the HTML and creates a structure called the DOM (Document Object Model). The DOM represents the elements of the webpage in a tree-like structure.
+
+Next, the browser parses the CSS and creates the CSSOM (CSS Object Model), which represents the styling information.
+
+The browser then combines the relevant DOM and CSSOM information to construct a Render Tree.
+
+After that, the browser performs Layout, where it calculates the size and position of elements on the page.
+
+Next comes Painting, where the browser draws the visual elements.
+
+Finally, Compositing combines the different visual layers to produce the final webpage on your screen.
+
+During this process, the browser may also download additional resources such as CSS files, JavaScript files, images, fonts, and other assets through separate HTTP requests.
+
+Once the necessary rendering work is completed, Google's homepage becomes visible on your screen.
+
+And that is how a simple action like typing google.com involves DNS, ARP, TCP, TLS, HTTP, IP addressing, MAC addressing, NAT, routing, encapsulation, decapsulation, and browser rendering.
+
+13. Understanding the Role of All Seven OSI Layers in the Entire Process
+The entire journey becomes much easier to remember when we connect every activity to its respective OSI layer.
+OSI Layer	Name	Role in our example
+Layer 7	Application	Browser, HTTP requests, DNS resolution
+Layer 6	Presentation	Data representation, TLS encryption/decryption
+Layer 5	Session	Communication session management
+Layer 4	Transport	TCP/UDP, ports, reliable delivery
+Layer 3	Network	IP addressing, packet forwarding, routing
+Layer 2	Data Link	MAC addressing, framing, ARP
+Layer 1	Physical	Radio signals, cables, transmission of bits
+
+One important clarification: OSI is a conceptual seven-layer reference model. In real-world TCP/IP networking, the responsibilities of the Session, Presentation, and Application layers are often combined. Similarly, TLS does not map perfectly to only one OSI layer.
+
+The complete journey can be remembered through this sequence:
+
+URL → DNS → IP Address → ARP → TCP Handshake → TLS Handshake → HTTP Request → Encapsulation → Router → NAT → ISP → Internet Routing → Google Server → Decapsulation → HTTP Response → Browser Rendering.
+
+The most important thing to understand is that these layers do not work independently. They cooperate to ensure that data generated by an application on one computer can travel across multiple networks, reach the correct destination, and return with the requested information.
 
 
 
